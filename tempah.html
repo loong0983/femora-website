@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tempah FEMORA</title>
-<meta name="description" content="Tempah FEMORA melalui WhatsApp. Pilih pakej, isi alamat, dan kami sahkan tempahan anda.">
+<meta name="description" content="Tempah FEMORA: pilih pakej, kemudian bayar dalam talian atau tempah melalui WhatsApp.">
 
 <link rel="canonical" href="https://femora-my.com/tempah.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tempah FEMORA">
-<meta property="og:description" content="Tempah FEMORA melalui WhatsApp. Pilih pakej, isi alamat, dan kami sahkan tempahan anda.">
+<meta property="og:description" content="Tempah FEMORA: pilih pakej, kemudian bayar dalam talian atau tempah melalui WhatsApp.">
 <meta property="og:locale" content="ms_MY">
 <meta property="og:image" content="https://femora-my.com/img/og-image.jpg">
 <meta name="theme-color" content="#3d1535">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3dfa946d">
+<link rel="stylesheet" href="css/site.css?v=f87ebecb">
 
 </head>
 <body class="">
@@ -39,7 +39,7 @@
 <section class="tajuk-halaman">
   <div class="bekas">
     <h1>Tempah FEMORA P+</h1>
-    <p>Isi borang ini dan butiran tempahan anda akan dibuka di WhatsApp. Kami sahkan jumlah dan cara bayaran di situ sebelum barang dipos.</p>
+    <p>Pilih pakej, kemudian bayar dalam talian atau hantar tempahan melalui WhatsApp.</p>
   </div>
 </section>
 
@@ -49,26 +49,33 @@
       <fieldset>
         <legend>1. Pilih pakej</legend>
         <div class="pilih"><label>
-  <input type="radio" name="pakej" value="1" data-nama="Pakej Cuba (1 kotak)" data-harga="RM89" checked>
+  <input type="radio" name="pakej" value="1" data-beli="https://femoramy.com/checkout/?fm_buy=1&amp;lang=ms&amp;src=ms-site" data-nama="Pakej Cuba (1 kotak)" data-harga="RM89" checked>
   <span><b>Pakej Cuba</b><small>1 kotak</small></span>
   <span class="harga">RM89</span>
 </label><label>
-  <input type="radio" name="pakej" value="2" data-nama="Pakej Duo (2 kotak)" data-harga="RM159">
+  <input type="radio" name="pakej" value="2" data-beli="https://femoramy.com/checkout/?fm_buy=2&amp;lang=ms&amp;src=ms-site" data-nama="Pakej Duo (2 kotak)" data-harga="RM159">
   <span><b>Pakej Duo</b><small>2 kotak</small></span>
   <span class="harga">RM159</span>
 </label><label>
-  <input type="radio" name="pakej" value="3" data-nama="Pakej Tambah Nilai (3 kotak + 1 percuma, jumlah 4 kotak)" data-harga="RM309">
+  <input type="radio" name="pakej" value="3" data-beli="https://femoramy.com/checkout/?fm_buy=4&amp;lang=ms&amp;src=ms-site" data-nama="Pakej Tambah Nilai (3 kotak + 1 percuma, jumlah 4 kotak)" data-harga="RM309">
   <span><b>Pakej Tambah Nilai</b><small>3 kotak + 1 percuma, jumlah 4 kotak</small></span>
   <span class="harga">RM309</span>
 </label><label>
-  <input type="radio" name="pakej" value="4" data-nama="Pakej Stok (4 kotak + 2 percuma, jumlah 6 kotak)" data-harga="RM439">
+  <input type="radio" name="pakej" value="4" data-beli="https://femoramy.com/checkout/?fm_buy=6&amp;lang=ms&amp;src=ms-site" data-nama="Pakej Stok (4 kotak + 2 percuma, jumlah 6 kotak)" data-harga="RM439">
   <span><b>Pakej Stok</b><small>4 kotak + 2 percuma, jumlah 6 kotak</small></span>
   <span class="harga">RM439</span>
 </label></div>
       </fieldset>
 
+      <div class="beli-terus">
+        <h2>Bayar dalam talian</h2>
+        <p>Terus ke halaman pembayaran yang selamat. Isi alamat di sana dan bayar melalui FPX (perbankan internet).</p>
+        <a class="butang butang--utama" id="pautan-beli" href="https://femoramy.com/checkout/?fm_buy=1&amp;lang=ms&amp;src=ms-site" data-beli>Bayar dalam talian sekarang</a>
+        <p class="kecil">Atau isi borang di bawah untuk tempah melalui WhatsApp (pindahan bank atau COD).</p>
+      </div>
+
       <fieldset>
-        <legend>2. Maklumat penghantaran</legend>
+        <legend>2. Tempah melalui WhatsApp</legend>
         <div class="medan" data-wajib>
           <label for="nama">Nama penuh</label>
           <input id="nama" name="nama" type="text" autocomplete="name" required>
@@ -118,7 +125,7 @@
     </form>
 
     <aside class="ringkasan">
-      <h2>Selepas anda hantar</h2>
+      <h2>Jika tempah melalui WhatsApp</h2>
       <ul>
         <li>Kami balas di WhatsApp untuk sahkan tempahan dan jumlah bayaran.</li>
         <li>Kos pos: Semenanjung: RM6.50. Sabah dan Sarawak: RM13.00. Penghantaran percuma untuk 2 kotak ke atas, Semenanjung serta Sabah dan Sarawak.</li>
@@ -171,6 +178,6 @@
   </div>
 </footer>
 
-<script src="js/site.js?v=866c81fa" defer></script>
+<script src="js/site.js?v=2ed155eb" defer></script>
 </body>
 </html>
