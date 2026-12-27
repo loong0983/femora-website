@@ -41,6 +41,7 @@
       "nota": "Cuba satu kotak dahulu",
       "lencana": "",
       "pilihan": false,
+      "kod_beli": "1",
       "gambar": "pakej-1.jpg",
       "gambar_alt": "Satu kotak FEMORA P+"
     },
@@ -52,6 +53,7 @@
       "nota": "Penghantaran percuma",
       "lencana": "",
       "pilihan": false,
+      "kod_beli": "2",
       "gambar": "pakej-2.jpg",
       "gambar_alt": "Dua kotak FEMORA P+"
     },
@@ -63,6 +65,7 @@
       "nota": "Penghantaran percuma, percuma 1 kotak",
       "lencana": "Percuma 1 kotak",
       "pilihan": false,
+      "kod_beli": "4",
       "gambar": "pakej-4.jpg",
       "gambar_alt": "Empat kotak FEMORA P+, satu berikat reben"
     },
@@ -74,6 +77,7 @@
       "nota": "Penghantaran percuma, percuma 2 kotak",
       "lencana": "Paling rendah sekotak",
       "pilihan": true,
+      "kod_beli": "6",
       "gambar": "pakej-6.jpg",
       "gambar_alt": "Enam kotak FEMORA P+, dua berikat reben"
     }
@@ -90,6 +94,12 @@
     "Pindahan bank",
     "Bayar semasa terima (COD)"
   ],
+  "kedai": {
+    "_nota": "Halaman pembayaran dalam talian (WooCommerce + Billplz). Kosongkan \"url\" untuk menyembunyikan butang Beli sekarang. \"kod_beli\" pada setiap pakej ialah kod pakej di kedai: 1, 2, 4 atau 6.",
+    "url": "https://femoramy.com/checkout/",
+    "sumber": "ms-site",
+    "cara_bayar": "Bayaran dalam talian melalui FPX (perbankan internet)"
+  },
   "polisi_pemulangan": "Jika barang rosak atau salah hantar, hubungi kami di WhatsApp dalam masa 24 jam selepas kurier menunjukkan barang diterima. Sertakan nombor tempahan, gambar bungkusan luar, nota kurier, dan gambar atau video semasa membuka bungkusan. Selepas semakan, kami utamakan penggantian atau penghantaran semula.",
   "testimoni": [],
   "meta_pixel_id": ""

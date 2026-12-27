@@ -12,6 +12,12 @@
     });
   }
 
+  // Butang bayar dalam talian: catat permulaan pembayaran untuk Meta Pixel (jika dipasang)
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-beli]') : null;
+    if (a && typeof window.fbq === 'function') { try { window.fbq('track', 'InitiateCheckout'); } catch (err) {} }
+  });
+
   // Borang tempahan -> mesej WhatsApp
   var borang = document.getElementById('borang-tempah');
   if (!borang) return;
@@ -28,6 +34,19 @@
     var r = borang.querySelector('input[name="pakej"][value="' + m[1] + '"]');
     if (r) r.checked = true;
   }
+
+  // Butang "Bayar dalam talian" ikut pakej yang dipilih
+  var pautanBeli = document.getElementById('pautan-beli');
+  function kemasBeli() {
+    if (!pautanBeli) return;
+    var dipilih = borang.querySelector('input[name="pakej"]:checked');
+    var url = dipilih ? dipilih.getAttribute('data-beli') : '';
+    if (url) pautanBeli.setAttribute('href', url);
+  }
+  borang.querySelectorAll('input[name="pakej"]').forEach(function (el) {
+    el.addEventListener('change', kemasBeli);
+  });
+  kemasBeli();
 
   function nilai(nama) {
     var el = borang.elements[nama];

@@ -134,6 +134,20 @@ def butang_tempah(kelas="butang--utama", teks=None):
     return f'<a class="butang {kelas}" href="tempah.html">{e(teks or "Tempah " + JENAMA)}</a>'
 
 
+KEDAI = cfg.get("kedai") or {}
+KEDAI_URL = (KEDAI.get("url") or "").strip()
+ADA_COD = bool((cfg.get("penghantaran") or {}).get("cod"))
+
+
+def pautan_beli(p):
+    """Pautan terus ke halaman pembayaran dalam talian untuk satu pakej; kosong jika kedai tidak diset."""
+    kod = str(p.get("kod_beli") or "").strip()
+    if not KEDAI_URL or not kod:
+        return ""
+    sumber = (KEDAI.get("sumber") or "ms-site").strip()
+    return f"{KEDAI_URL}?fm_buy={quote(kod)}&lang=ms&src={quote(sumber)}"
+
+
 def butang_tanya(kelas="butang--garis"):
     return f'<a class="butang {kelas}" href="{e(WA_TANYA)}" target="_blank" rel="noopener">{I_WA}Tanya di WhatsApp</a>'
 
@@ -183,6 +197,13 @@ def pakej_html():
         nota = e(p.get("nota") or "")
         gambar = (f'<img class="pakej__gambar" src="img/{e(p["gambar"])}" alt="{e(p.get("gambar_alt") or p["nama"])}" '
                   f'width="960" height="640" loading="lazy">') if p.get("gambar") else ""
+        gaya = "butang--utama" if pilihan else "butang--garis"
+        beli = pautan_beli(p)
+        if beli:
+            butang = (f'<a class="butang {gaya}" href="{e(beli)}" data-beli aria-label="Beli {e(p["nama"])} sekarang">Beli sekarang</a>'
+                      f'<a class="pakej__lain" href="tempah.html#pakej-{i}">atau tempah di WhatsApp{" (COD)" if ADA_COD else ""}</a>')
+        else:
+            butang = f'<a class="butang {gaya}" href="tempah.html#pakej-{i}" aria-label="Pilih {e(p["nama"])}">Pilih pakej ini</a>'
         kad.append(f'''<div class="pakej__kad{" pakej__kad--pilihan" if pilihan else ""}">
   {lencana}
   {gambar}
@@ -191,7 +212,7 @@ def pakej_html():
   <p class="pakej__harga">{harga(p.get("harga"))}</p>
   {asal}
   <p class="pakej__nota">{nota}</p>
-  <a class="butang {"butang--utama" if pilihan else "butang--garis"}" href="tempah.html#pakej-{i}" aria-label="Pilih {e(p["nama"])}">Pilih pakej ini</a>
+  {butang}
 </div>''')
     return '<div class="pakej">' + "".join(kad) + "</div>"
 
@@ -234,6 +255,8 @@ def tempoh_html():
 def soalan_semua():
     peng = cfg.get("penghantaran") or {}
     bayar = cfg.get("cara_bayar") or []
+    if KEDAI_URL and KEDAI.get("cara_bayar"):
+        bayar = [KEDAI["cara_bayar"]] + list(bayar)
     bayar_html = e(", ".join(bayar)) if bayar else isi("cara bayaran, cth. FPX, kad, COD")
     lapan_nama = ", ".join(n for n, *_ in LAPAN)
 
@@ -289,7 +312,10 @@ def soalan_semua():
 
     beli = [
         ("Bagaimana cara tempah?",
-         "<p>Pilih pakej di halaman <a href=\"tempah.html\">Tempah</a>, isi nama dan alamat, kemudian tekan butang hantar. "
+         ("<p>Ada dua cara. <b>Bayar dalam talian:</b> tekan “Beli sekarang” pada pakej pilihan anda, isi alamat "
+          "dan bayar melalui FPX di halaman pembayaran.</p>" if KEDAI_URL else "") +
+         ("<p><b>Melalui WhatsApp:</b> pilih" if KEDAI_URL else "<p>Pilih") +
+         " pakej di halaman <a href=\"tempah.html\">Tempah</a>, isi nama dan alamat, kemudian tekan butang hantar. "
          "Butiran tempahan anda akan dibuka di WhatsApp. Kami sahkan tempahan dan cara bayaran di situ.</p>"),
         ("Apa cara bayaran yang diterima?", f"<p>{bayar_html}.</p>"),
         ("Berapa kos penghantaran, dan bila barang dipos?",
@@ -576,7 +602,7 @@ def hal_utama():
 <section class="blok blok--gelap seru">
   <div class="bekas">
     <h2>Warisan herba wanita, sedia untuk rutin anda.</h2>
-    <p>Pilih pakej, isi alamat, dan kami sahkan tempahan anda di WhatsApp.</p>
+    <p>{"Pilih pakej dan bayar dalam talian, atau tempah melalui WhatsApp." if KEDAI_URL else "Pilih pakej, isi alamat, dan kami sahkan tempahan anda di WhatsApp."}</p>
     <div class="butang-baris">
       {butang_tempah("butang--emas")}
       {butang_tanya()}
@@ -776,7 +802,7 @@ def hal_tempah():
     pilih = []
     for i, p in enumerate(senarai, start=1):
         pilih.append(f'''<label>
-  <input type="radio" name="pakej" value="{i}" data-nama="{e(p["nama"] + " (" + (p.get("label") or "") + ")")}" data-harga="{e(harga_teks(p.get("harga")))}"{" checked" if i == lalai else ""}>
+  <input type="radio" name="pakej" value="{i}" data-beli="{e(pautan_beli(p))}" data-nama="{e(p["nama"] + " (" + (p.get("label") or "") + ")")}" data-harga="{e(harga_teks(p.get("harga")))}"{" checked" if i == lalai else ""}>
   <span><b>{e(p["nama"])}</b><small>{e(p.get("label") or "")}</small></span>
   <span class="harga">{harga(p.get("harga"))}</span>
 </label>''')
@@ -787,12 +813,24 @@ def hal_tempah():
         bayar_html = f'''<div class="medan"><label for="bayaran">Cara bayar</label>
 <select id="bayaran" name="bayaran">{ops}</select></div>'''
     negeri = "".join(f"<option>{e(n)}</option>" for n in NEGERI)
+    beli_lalai = pautan_beli(senarai[lalai - 1]) if senarai else ""
+    beli_html = ""
+    if beli_lalai:
+        beli_html = f'''<div class="beli-terus">
+        <h2>Bayar dalam talian</h2>
+        <p>Terus ke halaman pembayaran yang selamat. Isi alamat di sana dan bayar melalui FPX (perbankan internet).</p>
+        <a class="butang butang--utama" id="pautan-beli" href="{e(beli_lalai)}" data-beli>Bayar dalam talian sekarang</a>
+        <p class="kecil">Atau isi borang di bawah untuk tempah melalui WhatsApp ({"pindahan bank atau COD" if ADA_COD else "pindahan bank"}).</p>
+      </div>'''
+    intro = ("Pilih pakej, kemudian bayar dalam talian atau hantar tempahan melalui WhatsApp."
+             if beli_lalai else
+             "Isi borang ini dan butiran tempahan anda akan dibuka di WhatsApp. Kami sahkan jumlah dan cara bayaran di situ sebelum barang dipos.")
 
     badan = f'''
 <section class="tajuk-halaman">
   <div class="bekas">
     <h1>Tempah {e(PRODUK)}</h1>
-    <p>Isi borang ini dan butiran tempahan anda akan dibuka di WhatsApp. Kami sahkan jumlah dan cara bayaran di situ sebelum barang dipos.</p>
+    <p>{intro}</p>
   </div>
 </section>
 
@@ -804,8 +842,10 @@ def hal_tempah():
         <div class="pilih">{"".join(pilih)}</div>
       </fieldset>
 
+      {beli_html}
+
       <fieldset>
-        <legend>2. Maklumat penghantaran</legend>
+        <legend>{"2. Tempah melalui WhatsApp" if beli_lalai else "2. Maklumat penghantaran"}</legend>
         <div class="medan" data-wajib>
           <label for="nama">Nama penuh</label>
           <input id="nama" name="nama" type="text" autocomplete="name" required>
@@ -854,7 +894,7 @@ def hal_tempah():
     </form>
 
     <aside class="ringkasan">
-      <h2>Selepas anda hantar</h2>
+      <h2>{"Jika tempah melalui WhatsApp" if beli_lalai else "Selepas anda hantar"}</h2>
       <ul>
         <li>Kami balas di WhatsApp untuk sahkan tempahan dan jumlah bayaran.</li>
         <li>Kos pos: {pos_html()}</li>
@@ -868,7 +908,8 @@ def hal_tempah():
 </section>
 '''
     return rangka("tempah.html", f"Tempah {JENAMA}",
-                  f"Tempah {JENAMA} melalui WhatsApp. Pilih pakej, isi alamat, dan kami sahkan tempahan anda.",
+                  (f"Tempah {JENAMA}: pilih pakej, kemudian bayar dalam talian atau tempah melalui WhatsApp." if KEDAI_URL else
+                   f"Tempah {JENAMA} melalui WhatsApp. Pilih pakej, isi alamat, dan kami sahkan tempahan anda."),
                   badan, bar=False)
 
 

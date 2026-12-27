@@ -225,6 +225,11 @@ p { margin: 0 0 1em; }
 .pakej__asal { color: var(--dakwat-2); font-size: .95rem; min-height: 1.5em; margin: .35rem 0 0; }
 .pakej__nota { font-size: .92rem; font-weight: 700; color: var(--daun); margin: .8rem 0 1.3rem; flex: 1; }
 .pakej__kad .butang { width: 100%; }
+.pakej__lain { display: block; text-align: center; margin-top: .75rem; font-size: .9rem; color: var(--dakwat-2); }
+.beli-terus { background: var(--putih); border: 2px solid var(--kesumba); border-radius: var(--jejari); padding: 1.2rem 1.3rem 1.1rem; margin: 0 0 2rem; }
+.beli-terus h2 { font-size: 1.5rem; margin: 0 0 .4rem; }
+.beli-terus p { margin: 0; }
+.beli-terus .butang { width: 100%; margin: 1rem 0 .8rem; }
 
 /* ---------- Soalan lazim ---------- */
 .soalan { max-width: 46rem; }
